@@ -3,6 +3,8 @@ import { GET_EPISODES } from "@/graphql/queries"
 import { EpisodeProps } from "@/interfaces"
 import EpisodeCard from "@/components/common/EpisodeCard"
 import { useEffect, useState } from "react"
+import ErrorBoundary from "@/components/ErrorBoundary"
+import ErrorProneComponent from "@/components/ErrorProneComponent"
 
 
 
@@ -60,6 +62,14 @@ const Home: React.FC = () => {
             Next
           </button>
         </div>
+
+        <ErrorBoundary>
+          <div className="mt-6">
+            <h2 className="text-2xl font-semibold mb-4">Error Prone Component</h2>
+            {/* This component is intentionally throwing an error for testing purposes */}
+            <ErrorProneComponent />
+          </div>
+        </ErrorBoundary>
       </main>
 
       {/* Footer */}
